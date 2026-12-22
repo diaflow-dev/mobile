@@ -1,0 +1,23 @@
+services:
+  mobile:
+    container_name: mobile
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8081:8081"
+      - "19000:19000"
+      - "19001:19001"
+      - "19002:19002"
+
+    environment:
+      # Mantenha 'localhost' apenas se for testar no navegador web ou emulador na mesma máquina.
+      # Para celular físico via Expo Go, troque pelo IPv4 do seu PC
+      - REACT_NATIVE_PACKAGER_HOSTNAME=localhost
+      - REACT_NATIVE_PACKAGER_PORT=8081
+    volumes:
+      - .:/app
+      - /app/node_modules
+
+    stdin_open: true
+    tty: true
